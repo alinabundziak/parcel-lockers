@@ -23,16 +23,18 @@ Source: [use-case-diagram.puml](use-case-diagram.puml)
 | **Precondition** | The recipient is signed in and has a pickup code for the parcel. |
 | **Success guarantee** | The parcel status is Collected, its compartment is released, and the collection is recorded in the database. |
 
+
 **Main success scenario**
 
 1. Recipient selects the parcel to collect.
 2. System shows the parcel status and locker location.
 3. Recipient submits the pickup code.
 4. System checks the parcel ownership, status and pickup code.
-5. System unlocks the compartment, and the recipient collects the parcel and closes the compartment.
-6. System changes the parcel status to Collected and releases the compartment.
-7. System sends the updated parcel status to Carrier API.
-8. System confirms successful parcel collection.
+5. System unlocks the compartment.
+6. Recipient collects the parcel and closes the compartment.
+7. System changes the parcel status to Collected and releases the compartment.
+8. System sends the updated parcel status to Carrier API.
+9. System confirms successful parcel collection.
 
 **Extensions**
 
@@ -48,8 +50,9 @@ Source: [use-case-diagram.puml](use-case-diagram.puml)
 - **5a.** The compartment cannot be unlocked:
   System reports the error and keeps the parcel status unchanged. The use case ends.
 
-- **7a.** Carrier API is unavailable:
-  System stores the pending status update for a later retry. The use case continues at step 8.
+- **8a.** Carrier API is unavailable:
+  System stores the pending status update for a later retry. The use case continues at step 9.
+
 
 **Words used above.**
 
