@@ -1,15 +1,15 @@
-# Name of Your System
 
-_TODO: 3–5 sentences. What is the system? Who uses it? Which problem does it solve — how is this done today, and
-what goes wrong?_
+# Parcel Lockers
+
+Parcel Lockers is a system for managing parcel delivery and collection through automated parcel lockers. The system is used by senders, recipients, and couriers. It allows users to send, track, deliver, and collect parcels without visiting a post office. The system helps prevent unauthorized parcel collection, incorrect parcel placement, and delays caused by manual parcel management.
 
 | | |
 |---|---|
-| **Author** | _TODO: Surname Name, group_ |
-| **Roles** | _TODO: at least two human roles_ |
-| **Main use case** | _TODO: the use case that you specify in Lab 1 and build in Lab 5_ |
-| **Entity with a life cycle** | _TODO: its name and its states, e.g. Booking: Requested → Confirmed, Cancelled or Completed_ |
-| **External system** | _TODO: its name (in the code of Lab 5 it may be simulated)_ |
+| **Author** | Bundziak Alina, ІПЗ-31 |
+| **Roles** | Sender, Recipient, Courier |
+| **Main use case** | Collect Parcel |
+| **Entity with a life cycle** | Parcel: Created → InTransit → ReadyForPickup → Collected |
+| **External system** | Carrier API |
 
 ## Labs
 
@@ -25,12 +25,8 @@ How AI was used: [docs/ai-log.md](docs/ai-log.md).
 
 ## Business rules
 
-The rules of your subject area that the system must keep, whoever uses it. Write two in Lab 1; add a row whenever
-you find another one (a guard or a time event of your state machine in Lab 3 is a business rule too).
-
 | # | Rule |
 |---|---|
-| BR-1 | _TODO: e.g. A student has at most one active application — one that is Submitted or Accepted._ |
-| BR-2 | _TODO_ |
-
-<!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
+| BR-1 | A locker compartment can contain at most one parcel at a time. |
+| BR-2 | A parcel can be collected only when its status is ReadyForPickup and the pickup code is correct. |
+| BR-3 | A parcel with the Collected status cannot be collected again. |
